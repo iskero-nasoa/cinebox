@@ -1,10 +1,16 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/api/tmdb_api.dart';
+import '../data/repositories/movie_repository.dart';
 import '../data/repositories/settings_repository.dart';
 
 /// Riverpod providers are the app's dependency-injection graph.
 /// UI code never constructs these objects itself.
+
+/// Passed at build time: flutter run --dart-define-from-file=env.json
+const _tmdbToken = String.fromEnvironment('TMDB_TOKEN');
 
 final sharedPreferencesProvider = Provider<SharedPreferences>(
   (ref) => throw UnimplementedError(
@@ -14,4 +20,25 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
 
 final settingsRepositoryProvider = Provider<SettingsRepository>(
   (ref) => SettingsRepository(ref.watch(sharedPreferencesProvider)),
+);
+
+final dioProvider = Provider<Dio>((ref) {
+  return Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 15),
+      headers: {
+        'Authorization': 'Bearer $_tmdbToken',
+        'Accept': 'application/json',
+      },
+    ),
+  );
+});
+
+final tmdbApiProvider = Provider<TmdbApi>(
+  (ref) => TmdbApi(ref.watch(dioProvider)),
+);
+
+final movieRepositoryProvider = Provider<MovieRepository>(
+  (ref) => MovieRepository(ref.watch(tmdbApiProvider)),
 );
