@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/details/movie_details_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/my_list/my_list_screen.dart';
 import '../../features/search/search_screen.dart';
@@ -12,6 +13,8 @@ abstract final class AppRoutes {
   static const search = '/search';
   static const myList = '/my-list';
   static const settings = '/settings';
+
+  static String movie(int id) => '/movie/$id';
 }
 
 /// StatefulShellRoute gives every bottom-bar tab its own navigation stack,
@@ -57,6 +60,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      // Outside the shell, so details open full screen over the bottom bar.
+      GoRoute(
+        path: '/movie/:id',
+        builder: (context, state) => MovieDetailsScreen(
+          movieId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+          heroTag: state.extra as String?,
+        ),
       ),
     ],
   );
