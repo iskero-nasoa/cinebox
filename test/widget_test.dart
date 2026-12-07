@@ -1,16 +1,21 @@
 import 'package:cinebox/app.dart';
 import 'package:cinebox/di/providers.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<void> _pumpApp(WidgetTester tester) async {
+import 'fakes/fake_movie_repository.dart';
+
+Future<void> _pumpApp(WidgetTester tester, FakeMovieRepository repo) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        movieRepositoryProvider.overrideWithValue(repo),
+      ],
       child: const CineBoxApp(),
     ),
   );
@@ -19,7 +24,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
 
 void main() {
   testWidgets('shows the four bottom navigation tabs', (tester) async {
-    await _pumpApp(tester);
+    await _pumpApp(tester, FakeMovieRepository());
 
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
@@ -29,12 +34,26 @@ void main() {
   });
 
   testWidgets('Settings tab shows the theme switch', (tester) async {
-    await _pumpApp(tester);
+    await _pumpApp(tester, FakeMovieRepository());
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
 
     expect(find.byType(SegmentedButton<ThemeMode>), findsOneWidget);
     expect(find.text('Dark'), findsOneWidget);
+  });
+
+  testWidgets('Home shows movie rows from the repository', (tester) async {
+    await _pumpApp(tester, FakeMovieRepository());
+
+    expect(find.text('Trending this week'), findsOneWidget);
+    expect(find.text('Dune'), findsWidgets);
+  });
+
+  testWidgets('Home shows the empty state when there are no movies',
+      (tester) async {
+    await _pumpApp(tester, FakeMovieRepository(movies: const []));
+
+    expect(find.text('No movies to show right now.'), findsOneWidget);
   });
 }
