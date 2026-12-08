@@ -7,6 +7,7 @@ import '../../core/widgets/async_views.dart';
 import '../../core/widgets/poster_image.dart';
 import '../../data/models/movie.dart';
 import 'movie_details_notifier.dart';
+import 'watchlist_button.dart';
 
 class MovieDetailsScreen extends ConsumerWidget {
   const MovieDetailsScreen({super.key, required this.movieId, this.heroTag});
@@ -114,6 +115,11 @@ class _DetailsContent extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 16),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: WatchlistButton(movie: movie),
               ),
               const SizedBox(height: 16),
               if (details.genres.isNotEmpty)

@@ -6,8 +6,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes/fake_movie_repository.dart';
+import 'fakes/fake_watchlist_repository.dart';
 
-Future<void> _pumpApp(WidgetTester tester, FakeMovieRepository repo) async {
+Future<void> _pumpApp(
+  WidgetTester tester,
+  FakeMovieRepository repo, {
+  FakeWatchlistRepository? watchlist,
+}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
@@ -15,6 +20,9 @@ Future<void> _pumpApp(WidgetTester tester, FakeMovieRepository repo) async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         movieRepositoryProvider.overrideWithValue(repo),
+        watchlistRepositoryProvider.overrideWithValue(
+          watchlist ?? FakeWatchlistRepository(),
+        ),
       ],
       child: const CineBoxApp(),
     ),
@@ -55,5 +63,28 @@ void main() {
     await _pumpApp(tester, FakeMovieRepository(movies: const []));
 
     expect(find.text('No movies to show right now.'), findsOneWidget);
+  });
+
+  testWidgets('My List shows the empty state', (tester) async {
+    await _pumpApp(tester, FakeMovieRepository());
+
+    await tester.tap(find.byIcon(Icons.bookmark_border));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Your list is empty'), findsOneWidget);
+  });
+
+  testWidgets('My List shows saved movies', (tester) async {
+    await _pumpApp(
+      tester,
+      FakeMovieRepository(),
+      watchlist: FakeWatchlistRepository(FakeMovieRepository.defaultMovies),
+    );
+
+    await tester.tap(find.byIcon(Icons.bookmark_border));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GridView), findsOneWidget);
+    expect(find.text('Arrival'), findsOneWidget);
   });
 }
