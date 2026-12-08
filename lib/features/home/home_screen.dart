@@ -20,7 +20,7 @@ class HomeScreen extends ConsumerWidget {
         loading: () => const LoadingView(),
         error: (error, stackTrace) => ErrorView(
           message: friendlyErrorMessage(error),
-          onRetry: notifier.refresh,
+          onRetry: notifier.retry,
         ),
         data: (state) {
           if (state.isEmpty) {
@@ -30,7 +30,16 @@ class HomeScreen extends ConsumerWidget {
             );
           }
           return RefreshIndicator(
-            onRefresh: notifier.refresh,
+            onRefresh: () async {
+              final ok = await notifier.refresh();
+              if (!ok && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('You are offline. Showing saved movies.'),
+                  ),
+                );
+              }
+            },
             child: ListView(
               padding: const EdgeInsets.only(bottom: 24),
               children: [

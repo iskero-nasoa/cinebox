@@ -1,48 +1,45 @@
 import 'package:cinebox/data/models/movie.dart';
+import 'package:cinebox/data/models/movie_category.dart';
 import 'package:cinebox/data/repositories/movie_repository.dart';
 
-/// In-memory replacement for MovieRepository: no network in tests.
+/// In-memory replacement for MovieRepository: no network, no database.
 class FakeMovieRepository implements MovieRepository {
   FakeMovieRepository({this.movies = defaultMovies, this.error});
 
+  /// What the "database" currently holds.
   final List<Movie> movies;
 
-  /// When set, every call throws this error.
+  /// When set, network calls (refresh, search, details) throw this error.
   final Object? error;
 
-  int calls = 0;
+  int refreshCalls = 0;
 
   static const defaultMovies = [
     Movie(id: 1, title: 'Dune', overview: 'Desert planet.', rating: 8.1),
     Movie(id: 2, title: 'Arrival', overview: 'Aliens land.', rating: 7.9),
   ];
 
-  Future<List<Movie>> _list() async {
-    calls++;
+  @override
+  Stream<Map<MovieCategory, List<Movie>>> watchHome() => Stream.value({
+        for (final category in MovieCategory.values) category: movies,
+      });
+
+  @override
+  Future<void> refreshHome() async {
+    refreshCalls++;
     if (error != null) throw error!;
-    return movies;
   }
 
   @override
-  Future<List<Movie>> getTrending() => _list();
-
-  @override
-  Future<List<Movie>> getPopular() => _list();
-
-  @override
-  Future<List<Movie>> getTopRated() => _list();
-
-  @override
   Future<List<Movie>> searchMovies(String query) async {
-    final all = await _list();
-    return all
+    if (error != null) throw error!;
+    return movies
         .where((m) => m.title.toLowerCase().contains(query.toLowerCase()))
         .toList();
   }
 
   @override
   Future<MovieDetails> getMovieDetails(int id) async {
-    calls++;
     if (error != null) throw error!;
     return MovieDetails(
       movie: movies.firstWhere((m) => m.id == id),
