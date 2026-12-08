@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/api/tmdb_api.dart';
+import '../data/db/app_database.dart';
 import '../data/repositories/movie_repository.dart';
 import '../data/repositories/settings_repository.dart';
+import '../data/repositories/watchlist_repository.dart';
 
 /// Riverpod providers are the app's dependency-injection graph.
 /// UI code never constructs these objects itself.
@@ -39,6 +41,19 @@ final tmdbApiProvider = Provider<TmdbApi>(
   (ref) => TmdbApi(ref.watch(dioProvider)),
 );
 
+final appDatabaseProvider = Provider<AppDatabase>((ref) {
+  final db = AppDatabase();
+  ref.onDispose(db.close);
+  return db;
+});
+
 final movieRepositoryProvider = Provider<MovieRepository>(
-  (ref) => MovieRepository(ref.watch(tmdbApiProvider)),
+  (ref) => MovieRepository(
+    ref.watch(tmdbApiProvider),
+    ref.watch(appDatabaseProvider),
+  ),
+);
+
+final watchlistRepositoryProvider = Provider<WatchlistRepository>(
+  (ref) => WatchlistRepository(ref.watch(appDatabaseProvider)),
 );
