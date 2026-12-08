@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../data/models/movie.dart';
-import 'movie_card.dart';
+import '../../../core/widgets/movie_card.dart';
 
 /// A titled horizontal list of posters, like a Netflix row.
 class MovieRow extends StatelessWidget {
