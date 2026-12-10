@@ -35,3 +35,19 @@ class Watchlist extends Table {
   @override
   Set<Column> get primaryKey => {movieId};
 }
+
+/// The user's own review of a movie (added in schema version 2).
+/// One review per movie, so movieId is unique.
+@DataClassName('ReviewRow')
+class Reviews extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get movieId => integer().unique()();
+  TextColumn get movieTitle => text()();
+  // drift's way to declare a CHECK constraint refers to the column itself;
+  // it is only read by the code generator, so it is not real recursion.
+  // ignore: recursive_getters
+  IntColumn get score => integer().check(score.isBetweenValues(1, 10))();
+  TextColumn get comment => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+}

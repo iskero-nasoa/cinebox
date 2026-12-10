@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/api/tmdb_api.dart';
 import '../data/db/app_database.dart';
 import '../data/repositories/movie_repository.dart';
+import '../data/repositories/review_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../data/repositories/watchlist_repository.dart';
 
@@ -56,4 +57,8 @@ final movieRepositoryProvider = Provider<MovieRepository>(
 
 final watchlistRepositoryProvider = Provider<WatchlistRepository>(
   (ref) => WatchlistRepository(ref.watch(appDatabaseProvider)),
+);
+
+final reviewRepositoryProvider = Provider<ReviewRepository>(
+  (ref) => ReviewRepository(ref.watch(appDatabaseProvider)),
 );

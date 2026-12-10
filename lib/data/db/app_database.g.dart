@@ -1135,18 +1135,479 @@ class WatchlistCompanion extends UpdateCompanion<WatchlistRow> {
   }
 }
 
+class $ReviewsTable extends Reviews with TableInfo<$ReviewsTable, ReviewRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReviewsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _movieIdMeta = const VerificationMeta(
+    'movieId',
+  );
+  @override
+  late final GeneratedColumn<int> movieId = GeneratedColumn<int>(
+    'movie_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _movieTitleMeta = const VerificationMeta(
+    'movieTitle',
+  );
+  @override
+  late final GeneratedColumn<String> movieTitle = GeneratedColumn<String>(
+    'movie_title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scoreMeta = const VerificationMeta('score');
+  @override
+  late final GeneratedColumn<int> score = GeneratedColumn<int>(
+    'score',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(score).isBetweenValues(1, 10),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commentMeta = const VerificationMeta(
+    'comment',
+  );
+  @override
+  late final GeneratedColumn<String> comment = GeneratedColumn<String>(
+    'comment',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    movieId,
+    movieTitle,
+    score,
+    comment,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reviews';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReviewRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('movie_id')) {
+      context.handle(
+        _movieIdMeta,
+        movieId.isAcceptableOrUnknown(data['movie_id']!, _movieIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_movieIdMeta);
+    }
+    if (data.containsKey('movie_title')) {
+      context.handle(
+        _movieTitleMeta,
+        movieTitle.isAcceptableOrUnknown(data['movie_title']!, _movieTitleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_movieTitleMeta);
+    }
+    if (data.containsKey('score')) {
+      context.handle(
+        _scoreMeta,
+        score.isAcceptableOrUnknown(data['score']!, _scoreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scoreMeta);
+    }
+    if (data.containsKey('comment')) {
+      context.handle(
+        _commentMeta,
+        comment.isAcceptableOrUnknown(data['comment']!, _commentMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commentMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReviewRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReviewRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      movieId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}movie_id'],
+      )!,
+      movieTitle: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}movie_title'],
+      )!,
+      score: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}score'],
+      )!,
+      comment: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ReviewsTable createAlias(String alias) {
+    return $ReviewsTable(attachedDatabase, alias);
+  }
+}
+
+class ReviewRow extends DataClass implements Insertable<ReviewRow> {
+  final int id;
+  final int movieId;
+  final String movieTitle;
+  final int score;
+  final String comment;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const ReviewRow({
+    required this.id,
+    required this.movieId,
+    required this.movieTitle,
+    required this.score,
+    required this.comment,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['movie_id'] = Variable<int>(movieId);
+    map['movie_title'] = Variable<String>(movieTitle);
+    map['score'] = Variable<int>(score);
+    map['comment'] = Variable<String>(comment);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ReviewsCompanion toCompanion(bool nullToAbsent) {
+    return ReviewsCompanion(
+      id: Value(id),
+      movieId: Value(movieId),
+      movieTitle: Value(movieTitle),
+      score: Value(score),
+      comment: Value(comment),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ReviewRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReviewRow(
+      id: serializer.fromJson<int>(json['id']),
+      movieId: serializer.fromJson<int>(json['movieId']),
+      movieTitle: serializer.fromJson<String>(json['movieTitle']),
+      score: serializer.fromJson<int>(json['score']),
+      comment: serializer.fromJson<String>(json['comment']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'movieId': serializer.toJson<int>(movieId),
+      'movieTitle': serializer.toJson<String>(movieTitle),
+      'score': serializer.toJson<int>(score),
+      'comment': serializer.toJson<String>(comment),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ReviewRow copyWith({
+    int? id,
+    int? movieId,
+    String? movieTitle,
+    int? score,
+    String? comment,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => ReviewRow(
+    id: id ?? this.id,
+    movieId: movieId ?? this.movieId,
+    movieTitle: movieTitle ?? this.movieTitle,
+    score: score ?? this.score,
+    comment: comment ?? this.comment,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ReviewRow copyWithCompanion(ReviewsCompanion data) {
+    return ReviewRow(
+      id: data.id.present ? data.id.value : this.id,
+      movieId: data.movieId.present ? data.movieId.value : this.movieId,
+      movieTitle: data.movieTitle.present
+          ? data.movieTitle.value
+          : this.movieTitle,
+      score: data.score.present ? data.score.value : this.score,
+      comment: data.comment.present ? data.comment.value : this.comment,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReviewRow(')
+          ..write('id: $id, ')
+          ..write('movieId: $movieId, ')
+          ..write('movieTitle: $movieTitle, ')
+          ..write('score: $score, ')
+          ..write('comment: $comment, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    movieId,
+    movieTitle,
+    score,
+    comment,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReviewRow &&
+          other.id == this.id &&
+          other.movieId == this.movieId &&
+          other.movieTitle == this.movieTitle &&
+          other.score == this.score &&
+          other.comment == this.comment &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ReviewsCompanion extends UpdateCompanion<ReviewRow> {
+  final Value<int> id;
+  final Value<int> movieId;
+  final Value<String> movieTitle;
+  final Value<int> score;
+  final Value<String> comment;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const ReviewsCompanion({
+    this.id = const Value.absent(),
+    this.movieId = const Value.absent(),
+    this.movieTitle = const Value.absent(),
+    this.score = const Value.absent(),
+    this.comment = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  ReviewsCompanion.insert({
+    this.id = const Value.absent(),
+    required int movieId,
+    required String movieTitle,
+    required int score,
+    required String comment,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) : movieId = Value(movieId),
+       movieTitle = Value(movieTitle),
+       score = Value(score),
+       comment = Value(comment),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<ReviewRow> custom({
+    Expression<int>? id,
+    Expression<int>? movieId,
+    Expression<String>? movieTitle,
+    Expression<int>? score,
+    Expression<String>? comment,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (movieId != null) 'movie_id': movieId,
+      if (movieTitle != null) 'movie_title': movieTitle,
+      if (score != null) 'score': score,
+      if (comment != null) 'comment': comment,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  ReviewsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? movieId,
+    Value<String>? movieTitle,
+    Value<int>? score,
+    Value<String>? comment,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return ReviewsCompanion(
+      id: id ?? this.id,
+      movieId: movieId ?? this.movieId,
+      movieTitle: movieTitle ?? this.movieTitle,
+      score: score ?? this.score,
+      comment: comment ?? this.comment,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (movieId.present) {
+      map['movie_id'] = Variable<int>(movieId.value);
+    }
+    if (movieTitle.present) {
+      map['movie_title'] = Variable<String>(movieTitle.value);
+    }
+    if (score.present) {
+      map['score'] = Variable<int>(score.value);
+    }
+    if (comment.present) {
+      map['comment'] = Variable<String>(comment.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReviewsCompanion(')
+          ..write('id: $id, ')
+          ..write('movieId: $movieId, ')
+          ..write('movieTitle: $movieTitle, ')
+          ..write('score: $score, ')
+          ..write('comment: $comment, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $MoviesTable movies = $MoviesTable(this);
   late final $WatchlistTable watchlist = $WatchlistTable(this);
+  late final $ReviewsTable reviews = $ReviewsTable(this);
   late final MoviesDao moviesDao = MoviesDao(this as AppDatabase);
   late final WatchlistDao watchlistDao = WatchlistDao(this as AppDatabase);
+  late final ReviewsDao reviewsDao = ReviewsDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [movies, watchlist];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    movies,
+    watchlist,
+    reviews,
+  ];
 }
 
 typedef $$MoviesTableCreateCompanionBuilder = MoviesCompanion Function({
@@ -1715,6 +2176,241 @@ typedef $$WatchlistTableProcessedTableManager =
       WatchlistRow,
       PrefetchHooks Function()
     >;
+typedef $$ReviewsTableCreateCompanionBuilder = ReviewsCompanion Function({
+  Value<int> id,
+  required int movieId,
+  required String movieTitle,
+  required int score,
+  required String comment,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+});
+typedef $$ReviewsTableUpdateCompanionBuilder = ReviewsCompanion Function({
+  Value<int> id,
+  Value<int> movieId,
+  Value<String> movieTitle,
+  Value<int> score,
+  Value<String> comment,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
+
+class $$ReviewsTableFilterComposer
+    extends Composer<_$AppDatabase, $ReviewsTable> {
+  $$ReviewsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get movieId => $composableBuilder(
+    column: $table.movieId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get movieTitle => $composableBuilder(
+    column: $table.movieTitle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get score => $composableBuilder(
+    column: $table.score,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get comment => $composableBuilder(
+    column: $table.comment,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ReviewsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReviewsTable> {
+  $$ReviewsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get movieId => $composableBuilder(
+    column: $table.movieId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get movieTitle => $composableBuilder(
+    column: $table.movieTitle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get score => $composableBuilder(
+    column: $table.score,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get comment => $composableBuilder(
+    column: $table.comment,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ReviewsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReviewsTable> {
+  $$ReviewsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get movieId =>
+      $composableBuilder(column: $table.movieId, builder: (column) => column);
+
+  GeneratedColumn<String> get movieTitle => $composableBuilder(
+    column: $table.movieTitle,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get score =>
+      $composableBuilder(column: $table.score, builder: (column) => column);
+
+  GeneratedColumn<String> get comment =>
+      $composableBuilder(column: $table.comment, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$ReviewsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReviewsTable,
+          ReviewRow,
+          $$ReviewsTableFilterComposer,
+          $$ReviewsTableOrderingComposer,
+          $$ReviewsTableAnnotationComposer,
+          $$ReviewsTableCreateCompanionBuilder,
+          $$ReviewsTableUpdateCompanionBuilder,
+          (ReviewRow, BaseReferences<_$AppDatabase, $ReviewsTable, ReviewRow>),
+          ReviewRow,
+          PrefetchHooks Function()
+        > {
+  $$ReviewsTableTableManager(_$AppDatabase db, $ReviewsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReviewsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReviewsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReviewsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> movieId = const Value.absent(),
+                Value<String> movieTitle = const Value.absent(),
+                Value<int> score = const Value.absent(),
+                Value<String> comment = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => ReviewsCompanion(
+                id: id,
+                movieId: movieId,
+                movieTitle: movieTitle,
+                score: score,
+                comment: comment,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int movieId,
+                required String movieTitle,
+                required int score,
+                required String comment,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+              }) => ReviewsCompanion.insert(
+                id: id,
+                movieId: movieId,
+                movieTitle: movieTitle,
+                score: score,
+                comment: comment,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReviewsTable, ReviewRow>(table),
+                  BaseReferences<_$AppDatabase, $ReviewsTable, ReviewRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ReviewsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReviewsTable,
+      ReviewRow,
+      $$ReviewsTableFilterComposer,
+      $$ReviewsTableOrderingComposer,
+      $$ReviewsTableAnnotationComposer,
+      $$ReviewsTableCreateCompanionBuilder,
+      $$ReviewsTableUpdateCompanionBuilder,
+      (ReviewRow, BaseReferences<_$AppDatabase, $ReviewsTable, ReviewRow>),
+      ReviewRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1723,4 +2419,6 @@ class $AppDatabaseManager {
       $$MoviesTableTableManager(_db, _db.movies);
   $$WatchlistTableTableManager get watchlist =>
       $$WatchlistTableTableManager(_db, _db.watchlist);
+  $$ReviewsTableTableManager get reviews =>
+      $$ReviewsTableTableManager(_db, _db.reviews);
 }

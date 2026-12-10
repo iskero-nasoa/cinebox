@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../models/movie.dart';
 import '../models/movie_category.dart';
+import '../models/review.dart';
 import 'app_database.dart';
 
 extension MovieRowMapper on MovieRow {
@@ -52,5 +53,16 @@ extension MovieToDb on Movie {
         backdropPath: Value(backdropPath),
         releaseDate: Value(releaseDate),
         addedAt: DateTime.now(),
+      );
+}
+
+extension ReviewRowMapper on ReviewRow {
+  Review toDomain() => Review(
+        movieId: movieId,
+        movieTitle: movieTitle,
+        score: score,
+        comment: comment,
+        createdAt: createdAt,
+        updatedAt: updatedAt,
       );
 }
