@@ -6,6 +6,7 @@ import '../../core/network/tmdb_image.dart';
 import '../../core/widgets/async_views.dart';
 import '../../core/widgets/poster_image.dart';
 import '../../data/models/movie.dart';
+import '../review/my_review_section.dart';
 import 'movie_details_notifier.dart';
 import 'watchlist_button.dart';
 
@@ -139,6 +140,8 @@ class _DetailsContent extends StatelessWidget {
                     : movie.overview,
                 style: theme.textTheme.bodyLarge,
               ),
+              const SizedBox(height: 24),
+              MyReviewSection(movie: movie),
             ],
           ),
         ),

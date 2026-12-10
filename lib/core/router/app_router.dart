@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/details/movie_details_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/my_list/my_list_screen.dart';
+import '../../features/review/review_form_screen.dart';
 import '../../features/search/search_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/shell/main_shell.dart';
@@ -15,6 +16,8 @@ abstract final class AppRoutes {
   static const settings = '/settings';
 
   static String movie(int id) => '/movie/$id';
+
+  static String review(int movieId) => '/review/$movieId';
 }
 
 /// StatefulShellRoute gives every bottom-bar tab its own navigation stack,
@@ -67,6 +70,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => MovieDetailsScreen(
           movieId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
           heroTag: state.extra as String?,
+        ),
+      ),
+      GoRoute(
+        path: '/review/:movieId',
+        builder: (context, state) => ReviewFormScreen(
+          movieId: int.tryParse(state.pathParameters['movieId'] ?? '') ?? 0,
+          movieTitle: state.extra as String? ?? 'Movie',
         ),
       ),
     ],
